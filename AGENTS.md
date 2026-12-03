@@ -8,13 +8,13 @@
 
 ## ภาพรวมโปรเจกต์
 
-โปรเจกต์นี้ใช้ Python, XGBoost และ Gaussian Process Regression เพื่อทำนายค่า Alpha ของวัสดุ และหาค่า `Proportion1`, `Proportion2`, `Temp_C` และ `Pressure_bar` ที่ให้ผลตามเป้าหมาย
+โปรเจกต์นี้เปรียบเทียบสัมประสิทธิ์การดูดซับเสียงตามความถี่ `α(f)` ของแผ่น MPP จาก PP Resin (Virgin PP) และ Recycled PP โดยใช้ผลการวัดของชิ้นงานภายใต้เงื่อนไขติดตั้งที่ระบุไว้
 
+- [src/visualization/plot_pp_absorption.py](src/visualization/plot_pp_absorption.py) สร้างกราฟแยกของแต่ละวัสดุและกราฟซ้อนจาก CSV ที่มีคอลัมน์ `frequency_hz,alpha` โหมด `--demo` ใช้ข้อมูลจำลองเพื่อสาธิตการแสดงผล
+- ก่อนสรุปจากผลแล็บ ให้ยืนยันชนิดการวัด ช่วงความถี่ วิธีติดตั้ง และระยะ Air Gap สำหรับการทดสอบเดิมให้บันทึกว่าไม่ได้กำหนด Air Gap และรอยนูนจากการกลึงอาจทำให้เกิดช่องว่างเฉพาะจุด
 - [requirements.txt](requirements.txt) ระบุ dependencies สำหรับสคริปต์และ notebooks
-- [notebooks/](notebooks/) มีการทดลองฝึกและเปรียบเทียบโมเดล
-- [src/models/](src/models/) มีสคริปต์เปรียบเทียบโมเดลและหาค่าพารามิเตอร์
-- [src/data/](src/data/) มีสคริปต์เตรียมข้อมูลและออกแบบการทดลอง
 - [data/raw/](data/raw/) เก็บข้อมูลต้นฉบับ หากต้องแปลงข้อมูล ให้เขียนผลไปยังไฟล์แยก เว้นแต่งานระบุให้แก้ต้นฉบับ
+- [notebooks/](notebooks/), [src/models/](src/models/) และ [src/data/](src/data/) เก็บงานเดิมเกี่ยวกับการฝึกโมเดล XGBoost และ GPR การหาค่าพารามิเตอร์ และการออกแบบการทดลอง
 
 ## ส่งต่องาน
 
