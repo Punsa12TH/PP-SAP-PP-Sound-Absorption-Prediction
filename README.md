@@ -86,6 +86,22 @@ python find_optimal_input.py
 
 ## 📈 Results
 
+### กราฟเปรียบเทียบการดูดซับเสียงของ Polypropylene
+
+รันจากรากโปรเจกต์เพื่อสร้างกราฟ Resin, Recycle และกราฟซ้อนเส้นเปรียบเทียบเป็น PNG ที่ 300 dpi
+
+```powershell
+python src/visualization/plot_pp_absorption.py --demo --output-dir reports/figures/pp-demo
+```
+
+โหมด `--demo` คำนวณค่าจำลองจากสมการทุก 1 Hz ในช่วง 250–3,000 Hz (2,751 จุดต่อวัสดุ) และติดป้ายกำกับบนทุกรูป สำหรับผลวัด ให้ใช้ CSV สองไฟล์ที่มีหัวคอลัมน์ `frequency_hz,alpha` โดยใส่หนึ่งแถวต่อหนึ่งความถี่ในแต่ละไฟล์ ค่า `alpha` เป็นสัมประสิทธิ์โดยตรง เช่น `0.45` สำหรับ `45%`
+
+```powershell
+python src/visualization/plot_pp_absorption.py --resin resin.csv --recycle recycle.csv --output-dir reports/figures/pp
+```
+
+กราฟทั้งสามใช้สเกลแกนเดียวกันและคงจุดความถี่จากแต่ละไฟล์ หากมีหลายรอบทดสอบ ให้เลือกชุดที่ต้องการเปรียบเทียบก่อนส่งเข้าสคริปต์
+
 ผลลัพธ์การวิเคราะห์จะถูกบันทึกใน:
 - `reports/figures/` - กราฟและ plots
 - `models/` - โมเดลที่ train แล้ว
